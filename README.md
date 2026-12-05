@@ -42,7 +42,7 @@ HACS is built into Home Assistant as the **Marketplace** from 2026.11. On older 
 
 1. Press the button above. Home Assistant opens this repository in the Marketplace (or HACS) and asks you to add it as a custom repository (category **Integration**).
 2. **Download** TV Remote Bridge and **restart Home Assistant**.
-3. Press the button under [Set up a TV](#set-up-a-tv) to add your first TV.
+3. Add your first TV: see [Set up a TV](#set-up-a-tv).
 
 If the button does not work for you, open the Marketplace (or HACS), choose **Custom repositories**, add `https://github.com/lasharor/tv-remote-bridge` with category **Integration**, and download it from there. (You need a [My Home Assistant](https://my.home-assistant.io) link set up once for the buttons to find your instance.)
 
