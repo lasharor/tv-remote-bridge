@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TV Remote Bridge",
+        "description": "Laat de afstandsbediening op je iPhone en Watch een tv bedienen via Home Assistant. Kies de tv, de naam die op je telefoon verschijnt en een koppel-PIN. Alle andere instellingen vind je daarna onder Configureren.",
+        "data": {
+          "entity_id": "Tv (media player)",
+          "name": "Naam op de telefoon of Watch",
+          "pin": "Koppel-PIN (4 cijfers)"
+        }
+      },
+      "reconfigure": {
+        "title": "De tv wijzigen",
+        "description": "Kies de tv (media player) die deze bridge moet bedienen. De koppeling met je telefoon en Watch blijft behouden.",
+        "data": {
+          "entity_id": "Tv (media player)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "De PIN moet uit precies 4 cijfers bestaan."
+    },
+    "abort": {
+      "already_configured": "Deze tv is al ingesteld.",
+      "reconfigure_successful": "De tv is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tv-instellingen",
+        "description": "{inputs_note}Koppel-PIN voor de iPhone of Watch: **{pin}**\\n\\nDe tv-knop wisselt tussen de ingangen die je aanvinkt (houd de Home/tv-knop ongeveer een halve seconde ingedrukt). Laat leeg om alle ingangen te doorlopen.",
+        "data": {
+          "inputs": "Ingangen voor de tv-knop",
+          "power_button": "Actie van de aan/uit-knop",
+          "wake_method": "Hoe de tv wordt aangezet",
+          "wake_on_any_button": "Zet de tv aan als er op een knop wordt gedrukt terwijl hij uit staat",
+          "wol_mac": "Wake-on-LAN MAC-adres(sen) (optioneel)",
+          "wol_broadcast": "Wake-on-LAN broadcastadres (optioneel)"
+        },
+        "data_description": {
+          "wol_mac": "Laat leeg om de MAC-adres(sen) te gebruiken die Home Assistant al kent voor deze tv. Scheid meerdere adressen met komma's.",
+          "wol_broadcast": "Laat leeg voor 255.255.255.255. Gebruik het broadcastadres van je subnet, bijvoorbeeld 192.168.1.255, als de tv niet aangaat."
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Gebruik de vorm AA:BB:CC:DD:EE:FF.",
+      "invalid_broadcast": "Voer een IPv4-adres in, zoals 192.168.1.255."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pairing_pin": {
+        "name": "Koppel-PIN"
+      }
+    }
+  }
+}
