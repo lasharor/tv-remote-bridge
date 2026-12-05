@@ -4,6 +4,8 @@
 
 # TV Remote Bridge for Home Assistant
 
+[![Pollen Code](https://pollencode.com/badge/tv-remote-bridge.svg)](https://pollencode.com/t/tv-remote-bridge)
+
 Control **any TV in Home Assistant** with the remote that is already on your **iPhone, iPad and Apple Watch**.
 
 TV Remote Bridge makes a TV show up as an Apple TV on your network. You pair your phone or watch with a 4-digit PIN, open the normal Remote in Control Center (or on the Watch), and every button and swipe is forwarded to the TV's `media_player` in Home Assistant. There is no app to install on the phone.
