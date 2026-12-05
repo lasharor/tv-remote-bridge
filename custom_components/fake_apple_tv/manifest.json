@@ -1,0 +1,20 @@
+{
+  "domain": "fake_apple_tv",
+  "name": "TV Remote Bridge",
+  "codeowners": [
+    "@lasharor"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "zeroconf",
+    "network"
+  ],
+  "documentation": "https://github.com/lasharor/tv-remote-bridge",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/lasharor/tv-remote-bridge/issues",
+  "requirements": [
+    "pyatv>=0.16.0"
+  ],
+  "version": "0.3.0"
+}

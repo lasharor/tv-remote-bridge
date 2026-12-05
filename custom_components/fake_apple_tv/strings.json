@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TV Remote Bridge",
+        "description": "Lets the iPhone and Watch remote control a TV through Home Assistant. Choose the TV, the name it shows on your phone, and a pairing PIN. All other settings are under Configure afterwards.",
+        "data": {
+          "entity_id": "TV (media player)",
+          "name": "Name shown on the phone or Watch",
+          "pin": "Pairing PIN (4 digits)"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the TV",
+        "description": "Pick the TV media player this bridge should control. Pairing with your phone and Watch is kept.",
+        "data": {
+          "entity_id": "TV (media player)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "The PIN must be exactly 4 digits."
+    },
+    "abort": {
+      "already_configured": "This TV is already set up.",
+      "reconfigure_successful": "The TV was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TV settings",
+        "description": "{inputs_note}Pairing PIN for the iPhone or Watch: **{pin}**\\n\\nThe TV button cycles through the inputs you tick (hold the Home/TV button for about half a second). Leave empty to cycle through all of them.",
+        "data": {
+          "inputs": "Inputs for the TV button",
+          "power_button": "Power button action",
+          "wake_method": "How to wake the TV",
+          "wake_on_any_button": "Wake the TV when any button is pressed while it is off",
+          "wol_mac": "Wake-on-LAN MAC address(es) (optional)",
+          "wol_broadcast": "Wake-on-LAN broadcast address (optional)"
+        },
+        "data_description": {
+          "wol_mac": "Leave empty to use the MAC address(es) Home Assistant already knows for this TV. Separate several with commas.",
+          "wol_broadcast": "Leave empty for 255.255.255.255. Use your subnet's broadcast address, for example 192.168.1.255, if the TV does not wake."
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Use the form AA:BB:CC:DD:EE:FF.",
+      "invalid_broadcast": "Enter an IPv4 address such as 192.168.1.255."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pairing_pin": {
+        "name": "Pairing PIN"
+      }
+    }
+  }
+}
