@@ -120,7 +120,7 @@ The integration chooses the navigation method from the media player's integratio
 
 **The TV does not wake.** Enable wake-on-LAN on the TV, then try the broadcast address of your subnet and, if needed, enter the MAC address by hand in **Configure**.
 
-**More detail.** Add this to `configuration.yaml` and restart to see every protocol message:
+**More detail.** Turn on **Verbose logging** in **Configure** to log each connection, handshake step and button press (otherwise they are only logged at debug level). For every protocol message, add this to `configuration.yaml` and restart to see every protocol message:
 
 ```yaml
 logger:

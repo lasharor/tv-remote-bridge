@@ -12,6 +12,7 @@ CONF_WAKE_METHOD = "wake_method"
 CONF_WAKE_ON_ANY_BUTTON = "wake_on_any_button"
 CONF_WOL_MAC = "wol_mac"
 CONF_WOL_BROADCAST = "wol_broadcast"
+CONF_VERBOSE = "verbose_logging"
 
 # What the Remote's Power button does.
 POWER_TOGGLE = "toggle"  # off -> wake, on -> turn off
