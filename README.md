@@ -6,6 +6,8 @@
 
 [![Pollen Code](https://pollencode.com/badge/tv-remote-bridge.svg)](https://pollencode.com/t/tv-remote-bridge)
 
+[![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lasharor&repository=tv-remote-bridge&category=integration)
+
 Control **any TV in Home Assistant** with the remote that is already on your **iPhone, iPad and Apple Watch**.
 
 TV Remote Bridge makes a TV show up as an Apple TV on your network. You pair your phone or watch with a 4-digit PIN, open the normal Remote in Control Center (or on the Watch), and every button and swipe is forwarded to the TV's `media_player` in Home Assistant. There is no app to install on the phone.
@@ -28,13 +30,21 @@ TV Remote Bridge makes a TV show up as an Apple TV on your network. You pair you
 - The phone/watch and Home Assistant on the **same network** (same VLAN). The bridge is found through Bonjour/mDNS, so a guest Wi-Fi or "client isolation" will hide it.
 - Home Assistant must be able to open ports and advertise on your LAN: Home Assistant OS and Supervised do this out of the box; for the Container install use host networking.
 - A TV with a `media_player` entity in Home Assistant.
+- To install from the store: Home Assistant **2026.11 or newer**, which has the store built in as the **Marketplace**, or an older version with [HACS](https://hacs.xyz) installed. Without either, install manually.
 
 ## Install
 
-### With HACS (recommended)
+### From the Marketplace / HACS (recommended)
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/lasharor/tv-remote-bridge` as an **Integration**.
-2. Download **TV Remote Bridge** and restart Home Assistant.
+HACS is built into Home Assistant as the **Marketplace** from 2026.11. On older versions it is the separate HACS integration. The same button works on both:
+
+[![Open your Home Assistant instance and show this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lasharor&repository=tv-remote-bridge&category=integration)
+
+1. Press the button above. Home Assistant opens this repository in the Marketplace (or HACS) and asks you to add it as a custom repository (category **Integration**).
+2. **Download** TV Remote Bridge and **restart Home Assistant**.
+3. Press the button under [Set up a TV](#set-up-a-tv) to add your first TV.
+
+If the button does not work for you, open the Marketplace (or HACS), choose **Custom repositories**, add `https://github.com/lasharor/tv-remote-bridge` with category **Integration**, and download it from there. (You need a [My Home Assistant](https://my.home-assistant.io) link set up once for the buttons to find your instance.)
 
 ### Manually
 
@@ -44,7 +54,9 @@ Copy the folder `custom_components/fake_apple_tv` from this repository into your
 
 ## Set up a TV
 
-1. **Settings → Devices & services → Add integration → TV Remote Bridge.**
+[![Open your Home Assistant instance and start setting up TV Remote Bridge.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fake_apple_tv)
+
+1. Press the button above, or go to **Settings → Devices & services → Add integration → TV Remote Bridge.**
 2. Pick the TV's **media player**, choose the **name** that will appear on your phone (for example "Living room TV") and a **4-digit PIN**.
 3. On the iPhone open **Control Center → Apple TV Remote**, pick the name you chose and enter the PIN. On the Apple Watch open the **Remote** app and do the same.
 4. Open the integration → your TV → **Configure** to choose inputs, power behavior and wake-on-LAN settings.
