@@ -54,9 +54,7 @@ Copy the folder `custom_components/fake_apple_tv` from this repository into your
 
 ## Set up a TV
 
-[![Open your Home Assistant instance and start setting up TV Remote Bridge.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=fake_apple_tv)
-
-1. Press the button above, or go to **Settings → Devices & services → Add integration → TV Remote Bridge.**
+1. Go to **Settings → Devices & services → Add integration → TV Remote Bridge.**
 2. Pick the TV's **media player**, choose the **name** that will appear on your phone (for example "Living room TV") and a **4-digit PIN**.
 3. On the iPhone open **Control Center → Apple TV Remote**, pick the name you chose and enter the PIN. On the Apple Watch open the **Remote** app and do the same.
 4. Open the integration → your TV → **Configure** to choose inputs, power behavior and wake-on-LAN settings.
