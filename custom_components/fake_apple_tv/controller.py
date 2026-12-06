@@ -24,6 +24,7 @@ from .const import (
     CONF_NAME,
     CONF_PIN,
     CONF_POWER_BUTTON,
+    CONF_VERBOSE,
     CONF_WAKE_METHOD,
     CONF_WAKE_ON_ANY_BUTTON,
     CONF_WOL_BROADCAST,
@@ -155,9 +156,13 @@ class RemoteController:
                 _LOGGER.debug("server close timed out")
         self._servers = []
 
+    def log_level(self) -> int:
+        """INFO when this TV's Verbose logging switch is on, else DEBUG. Read at each line, so it applies at once."""
+        return logging.INFO if self.entry.options.get(CONF_VERBOSE, False) else logging.DEBUG
+
     # --- button handling ---------------------------------------------------
     def on_button(self, name: str) -> None:
-        _LOGGER.info("%s: button %s", self.entry.title, name)
+        _LOGGER.log(self.log_level(), "%s: button %s", self.entry.title, name)
         self.entry.async_create_background_task(self.hass, self._press(name), f"fake_atv_press_{name}")
 
     async def _call(self, domain: str, service: str, data: dict) -> None:
@@ -188,10 +193,10 @@ class RemoteController:
             return
         if is_off:  # any other button while the TV is off
             if self._opt(CONF_WAKE_ON_ANY_BUTTON, True):
-                _LOGGER.info("TV is off: waking it (press again once it has booted)")
+                _LOGGER.log(self.log_level(), "TV is off: waking it (press again once it has booted)")
                 await self._wake()
             else:
-                _LOGGER.info("TV is off: ignoring '%s'", name)
+                _LOGGER.log(self.log_level(), "TV is off: ignoring '%s'", name)
             return
 
         if name == "HomeLong":  # hold the TV/Home button: next input
@@ -240,7 +245,7 @@ class RemoteController:
             _LOGGER.warning("no usable inputs (selected: %s, TV has: %s)", sorted(wanted), sources)
             return
         nxt = cycle[(cycle.index(current) + 1) % len(cycle)] if current in cycle else cycle[0]
-        _LOGGER.info("input %s -> %s (cycling %s)", current, nxt, cycle)
+        _LOGGER.log(self.log_level(), "input %s -> %s (cycling %s)", current, nxt, cycle)
         await self._call("media_player", "select_source", {"entity_id": self.entity_id, "source": nxt})
 
     def _macs(self) -> list[str]:
@@ -262,7 +267,7 @@ class RemoteController:
             broadcast = self._opt(CONF_WOL_BROADCAST, "") or DEFAULT_BROADCAST
             for mac in macs:
                 send_wol(mac, broadcast)
-            _LOGGER.info("wake-on-LAN sent to %s via %s", macs or "(no MAC known)", broadcast)
+            _LOGGER.log(self.log_level(), "wake-on-LAN sent to %s via %s", macs or "(no MAC known)", broadcast)
         if method in (WAKE_BOTH, WAKE_SERVICE):
             try:
                 await self._call("media_player", "turn_on", {"entity_id": self.entity_id})
