@@ -120,6 +120,8 @@ The integration chooses the navigation method from the media player's integratio
 
 **The TV does not wake.** Enable wake-on-LAN on the TV, then try the broadcast address of your subnet and, if needed, enter the MAC address by hand in **Configure**.
 
+**Download diagnostics.** On the device page choose **Download diagnostics** and attach the file to an issue. It lists the integration version, your settings, the control method, the media player's platform, state and attribute *names*, the phones' device models, how many sessions are open and the last handshake steps. The pairing PIN, device names, IP and MAC addresses and identifiers are removed.
+
 **More detail.** Add this to `configuration.yaml` and restart to see every protocol message:
 
 ```yaml
