@@ -26,6 +26,7 @@ from .const import (
     CONF_NAME,
     CONF_PIN,
     CONF_POWER_BUTTON,
+    CONF_VERBOSE,
     CONF_WAKE_METHOD,
     CONF_WAKE_ON_ANY_BUTTON,
     CONF_WOL_BROADCAST,
@@ -112,6 +113,7 @@ class FakeAppleTVOptionsFlow(OptionsFlow):
         fields[vol.Required(CONF_WAKE_ON_ANY_BUTTON, default=opts.get(CONF_WAKE_ON_ANY_BUTTON, True))] = bool
         fields[vol.Optional(CONF_WOL_MAC, default=opts.get(CONF_WOL_MAC, ""))] = str
         fields[vol.Optional(CONF_WOL_BROADCAST, default=opts.get(CONF_WOL_BROADCAST, ""))] = str
+        fields[vol.Required(CONF_VERBOSE, default=opts.get(CONF_VERBOSE, False))] = bool
 
         return self.async_show_form(
             step_id="init", data_schema=vol.Schema(fields), errors=errors,
