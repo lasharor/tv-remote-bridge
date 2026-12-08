@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TV Remote Bridge",
+        "description": "Lässt die Fernbedienung auf iPhone und Watch einen Fernseher über Home Assistant steuern. Wähle den Fernseher, den Namen, der auf deinem Telefon angezeigt wird, und eine Kopplungs-PIN. Alle weiteren Einstellungen findest du danach unter Konfigurieren.",
+        "data": {
+          "entity_id": "Fernseher (Media Player)",
+          "name": "Name auf dem Telefon oder der Watch",
+          "pin": "Kopplungs-PIN (4 Ziffern)"
+        }
+      },
+      "reconfigure": {
+        "title": "Fernseher ändern",
+        "description": "Wähle den Fernseher (Media Player), den diese Bridge steuern soll. Die Kopplung mit deinem Telefon und deiner Watch bleibt erhalten.",
+        "data": {
+          "entity_id": "Fernseher (Media Player)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "Die PIN muss genau 4 Ziffern lang sein."
+    },
+    "abort": {
+      "already_configured": "Dieser Fernseher ist bereits eingerichtet.",
+      "reconfigure_successful": "Der Fernseher wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fernseher-Einstellungen",
+        "description": "{inputs_note}Kopplungs-PIN für iPhone oder Watch: **{pin}**\\n\\nDie TV-Taste schaltet durch die Eingänge, die du ankreuzt (halte die Home/TV-Taste etwa eine halbe Sekunde gedrückt). Leer lassen, um alle Eingänge zu durchlaufen.",
+        "data": {
+          "inputs": "Eingänge für die TV-Taste",
+          "power_button": "Aktion der Ein/Aus-Taste",
+          "wake_method": "Wie der Fernseher eingeschaltet wird",
+          "wake_on_any_button": "Fernseher einschalten, wenn bei ausgeschaltetem Gerät eine beliebige Taste gedrückt wird",
+          "wol_mac": "Wake-on-LAN-MAC-Adresse(n) (optional)",
+          "wol_broadcast": "Wake-on-LAN-Broadcast-Adresse (optional)",
+          "verbose": "Ausführliche Protokollierung"
+        },
+        "data_description": {
+          "wol_mac": "Leer lassen, um die MAC-Adresse(n) zu verwenden, die Home Assistant für diesen Fernseher bereits kennt. Mehrere Adressen mit Kommas trennen.",
+          "wol_broadcast": "Leer lassen für 255.255.255.255. Verwende die Broadcast-Adresse deines Subnetzes, zum Beispiel 192.168.1.255, wenn der Fernseher nicht aufwacht.",
+          "verbose": "Zeigt jede Verbindung, jeden Handshake-Schritt und jeden Tastendruck im Home-Assistant-Protokoll an. Schalte dies ein, wenn etwas nicht funktioniert, und danach wieder aus."
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Verwende das Format AA:BB:CC:DD:EE:FF.",
+      "invalid_broadcast": "Gib eine IPv4-Adresse wie 192.168.1.255 ein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pairing_pin": {
+        "name": "Kopplungs-PIN"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TV Remote Bridge",
+        "description": "Permet à la télécommande de l'iPhone et de l'Apple Watch de contrôler un téléviseur via Home Assistant. Choisis le téléviseur, le nom affiché sur ton téléphone et un code PIN d'appairage. Tous les autres réglages se trouvent ensuite sous Configurer.",
+        "data": {
+          "entity_id": "Téléviseur (media player)",
+          "name": "Nom affiché sur le téléphone ou la Watch",
+          "pin": "Code PIN d'appairage (4 chiffres)"
+        }
+      },
+      "reconfigure": {
+        "title": "Changer de téléviseur",
+        "description": "Choisis le téléviseur (media player) que ce pont doit contrôler. L'appairage avec ton téléphone et ta Watch est conservé.",
+        "data": {
+          "entity_id": "Téléviseur (media player)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "Le code PIN doit comporter exactement 4 chiffres."
+    },
+    "abort": {
+      "already_configured": "Ce téléviseur est déjà configuré.",
+      "reconfigure_successful": "Le téléviseur a été changé."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages du téléviseur",
+        "description": "{inputs_note}Code PIN d'appairage pour l'iPhone ou la Watch : **{pin}**\\n\\nLe bouton TV parcourt les entrées que tu coches (maintiens le bouton Home/TV enfoncé pendant environ une demi-seconde). Laisse vide pour parcourir toutes les entrées.",
+        "data": {
+          "inputs": "Entrées pour le bouton TV",
+          "power_button": "Action du bouton marche/arrêt",
+          "wake_method": "Comment allumer le téléviseur",
+          "wake_on_any_button": "Allumer le téléviseur quand un bouton est pressé alors qu'il est éteint",
+          "wol_mac": "Adresse(s) MAC Wake-on-LAN (facultatif)",
+          "wol_broadcast": "Adresse de diffusion Wake-on-LAN (facultatif)",
+          "verbose": "Journalisation détaillée"
+        },
+        "data_description": {
+          "wol_mac": "Laisse vide pour utiliser la ou les adresses MAC que Home Assistant connaît déjà pour ce téléviseur. Sépare-les par des virgules s'il y en a plusieurs.",
+          "wol_broadcast": "Laisse vide pour 255.255.255.255. Utilise l'adresse de diffusion de ton sous-réseau, par exemple 192.168.1.255, si le téléviseur ne s'allume pas.",
+          "verbose": "Affiche chaque connexion, étape de négociation et appui sur un bouton dans le journal de Home Assistant. Active cette option en cas de problème, puis désactive-la."
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Utilise le format AA:BB:CC:DD:EE:FF.",
+      "invalid_broadcast": "Saisis une adresse IPv4 comme 192.168.1.255."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pairing_pin": {
+        "name": "Code PIN d'appairage"
+      }
+    }
+  }
+}
