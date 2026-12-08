@@ -120,6 +120,8 @@ The integration chooses the navigation method from the media player's integratio
 
 **The TV does not wake.** Enable wake-on-LAN on the TV, then try the broadcast address of your subnet and, if needed, enter the MAC address by hand in **Configure**.
 
+**Verbose logging.** By default the integration logs only start-up and problems. In **Configure**, turn on **Verbose logging** to see every connection, handshake step and button press in the Home Assistant log (at INFO level, no `logger:` change needed); turn it off again afterwards.
+
 **More detail.** Add this to `configuration.yaml` and restart to see every protocol message:
 
 ```yaml
