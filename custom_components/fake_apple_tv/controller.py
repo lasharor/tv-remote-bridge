@@ -8,6 +8,7 @@ import logging
 import re
 import socket
 import uuid
+import weakref
 
 from homeassistant.components import network, zeroconf
 from homeassistant.config_entries import ConfigEntry
@@ -77,6 +78,7 @@ class RemoteController:
         self._infos: list[AsyncServiceInfo] = []
         self._lock = asyncio.Lock()
         self._zc = None
+        self.clients: weakref.WeakSet[CompanionProtocol] = weakref.WeakSet()  # for diagnostics
 
     # --- lifecycle ---------------------------------------------------------
     async def async_start(self) -> None:
@@ -140,6 +142,7 @@ class RemoteController:
         """The protocol object for one phone connection."""
         client = CompanionProtocol(name, self.entry.data[CONF_PIN], uid, seed, self.on_button)
         client.level_fn = self.log_level
+        self.clients.add(client)
         return client
 
     async def async_stop(self) -> None:

@@ -58,6 +58,7 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
         self.peer = "?"
         self.seen: list[str] = []
         self.session_started = False
+        self.model: str | None = None  # the phone's device model, from its system info
         self.level_fn: Callable[[], int] = lambda: logging.DEBUG  # the controller swaps in the per-TV switch
         self._kick = None
 
@@ -224,6 +225,7 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
             self.event("_iMC", xid, {"_mcF": self.MEDIA_FLAGS})
         elif ident in ("_systemInfo", "SystemInfo"):
             peer = (content.get("_siriInfo") or {}).get("peerData", {})
+            self.model = str(content.get("model") or peer.get("productType") or "") or None
             self._log("remote connected: %s (%s) from %s", content.get("name") or "?",
                          content.get("model") or peer.get("productType") or "?",
                          self.transport.get_extra_info("peername") if self.transport else "?")
