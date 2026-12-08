@@ -1,15 +1,14 @@
 """Tests for the button logic in controller.py.
 
-Home Assistant is not needed: when it is not installed, small stand-ins for the few
-modules the controller imports are used, and `hass` is a fake that records service
-calls. No socket is opened: `socket.socket` is replaced wherever a packet could be sent.
+Home Assistant is not needed: conftest.py stands in for it when it is not installed, and
+`hass` is a fake that records service calls. No socket is opened: `socket.socket` is
+replaced wherever a packet could be sent.
 """
 
 from __future__ import annotations
 
 import asyncio
 import importlib
-import importlib.util
 import sys
 import types
 from pathlib import Path
@@ -19,42 +18,6 @@ import pytest
 
 PKG_DIR = Path(__file__).parent.parent / "custom_components" / "fake_apple_tv"
 
-
-def _module(name: str, **attrs) -> types.ModuleType:
-    mod = types.ModuleType(name)
-    mod.__dict__.update(attrs)
-    sys.modules[name] = mod
-    return mod
-
-
-def _install_stubs() -> None:
-    """Stand in for Home Assistant and zeroconf when they are not installed."""
-    if importlib.util.find_spec("homeassistant") is not None:
-        return
-
-    class HomeAssistantError(Exception):
-        pass
-
-    class ConfigEntryNotReady(Exception):
-        pass
-
-    _module("homeassistant")
-    _module("homeassistant.components", network=None, zeroconf=None)
-    _module("homeassistant.components.network")
-    _module("homeassistant.components.zeroconf")
-    _module("homeassistant.config_entries", ConfigEntry=object)
-    _module("homeassistant.core", HomeAssistant=object)
-    _module("homeassistant.exceptions", HomeAssistantError=HomeAssistantError,
-            ConfigEntryNotReady=ConfigEntryNotReady)
-    dr = _module("homeassistant.helpers.device_registry", CONNECTION_NETWORK_MAC="mac")
-    er = _module("homeassistant.helpers.entity_registry")
-    _module("homeassistant.helpers", device_registry=dr, entity_registry=er)
-    if importlib.util.find_spec("zeroconf") is None:
-        _module("zeroconf")
-        _module("zeroconf.asyncio", AsyncServiceInfo=object)
-
-
-_install_stubs()
 # Load the controller as part of a package, without running the package's __init__.
 pkg = types.ModuleType("fat_under_test")
 pkg.__path__ = [str(PKG_DIR)]
