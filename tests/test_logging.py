@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import importlib
-import importlib.util
 import logging
 import sys
 import types
@@ -16,37 +15,6 @@ import pytest
 PKG_DIR = Path(__file__).parent.parent / "custom_components" / "fake_apple_tv"
 
 
-def _module(name: str, **attrs) -> types.ModuleType:
-    mod = types.ModuleType(name)
-    mod.__dict__.update(attrs)
-    sys.modules[name] = mod
-    return mod
-
-
-def _install_stubs() -> None:
-    """Small stand-ins for the Home Assistant modules the controller imports, when it is not installed."""
-    if importlib.util.find_spec("homeassistant") is not None:
-        return
-
-    class HomeAssistantError(Exception):
-        pass
-
-    _module("homeassistant")
-    _module("homeassistant.components", network=None, zeroconf=None)
-    _module("homeassistant.components.network")
-    _module("homeassistant.components.zeroconf")
-    _module("homeassistant.config_entries", ConfigEntry=object)
-    _module("homeassistant.core", HomeAssistant=object)
-    _module("homeassistant.exceptions", HomeAssistantError=HomeAssistantError, ConfigEntryNotReady=Exception)
-    dr = _module("homeassistant.helpers.device_registry", CONNECTION_NETWORK_MAC="mac")
-    er = _module("homeassistant.helpers.entity_registry")
-    _module("homeassistant.helpers", device_registry=dr, entity_registry=er)
-    if importlib.util.find_spec("zeroconf") is None:
-        _module("zeroconf")
-        _module("zeroconf.asyncio", AsyncServiceInfo=object)
-
-
-_install_stubs()
 pkg = types.ModuleType("fat_log_under_test")
 pkg.__path__ = [str(PKG_DIR)]
 sys.modules["fat_log_under_test"] = pkg
@@ -139,6 +107,14 @@ def test_at_the_default_info_level_the_quiet_default_shows_nothing_from_the_prot
     caplog.set_level(logging.INFO, logger=proto.__name__)  # what Home Assistant shows for the integration
     connect_and_close(new_protocol(make_controller()))
     assert lines(caplog, proto.__name__) == []
+
+
+def test_connections_made_by_the_controller_follow_its_switch(caplog):
+    caplog.set_level(logging.INFO, logger=ctrl.__package__ + ".protocol")
+    c = make_controller(**{const.CONF_VERBOSE: True})
+    c.entry.data[const.CONF_PIN] = "1234"
+    connect_and_close(c._new_client("TV", "UID", SEED))
+    assert any("connected" in r.getMessage() for r in lines(caplog, ctrl.__package__ + ".protocol"))
 
 
 # --- button presses --------------------------------------------------------------------

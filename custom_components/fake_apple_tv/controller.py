@@ -88,7 +88,7 @@ class RemoteController:
         loop = self.hass.loop
 
         def factory() -> CompanionProtocol:
-            return CompanionProtocol(name, self.entry.data[CONF_PIN], uid, seed, self.on_button)
+            return self._new_client(name, uid, seed)
 
         try:
             companion = await loop.create_server(factory, "0.0.0.0", 0)
@@ -135,6 +135,12 @@ class RemoteController:
             await self.async_stop()
             raise ConfigEntryNotReady(f"cannot advertise '{name}': {err}") from err
         _LOGGER.info("'%s' advertised on %s:%d for %s", name, ip, port(companion), self.entity_id)
+
+    def _new_client(self, name: str, uid: str, seed: bytes) -> CompanionProtocol:
+        """The protocol object for one phone connection."""
+        client = CompanionProtocol(name, self.entry.data[CONF_PIN], uid, seed, self.on_button)
+        client.level_fn = self.log_level
+        return client
 
     async def async_stop(self) -> None:
         if self._zc is not None:
