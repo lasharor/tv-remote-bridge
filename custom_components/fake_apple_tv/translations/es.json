@@ -37,11 +37,13 @@
           "wake_method": "Cómo encender el televisor",
           "wake_on_any_button": "Encender el televisor al pulsar cualquier botón mientras está apagado",
           "wol_mac": "Dirección(es) MAC de Wake-on-LAN (opcional)",
-          "wol_broadcast": "Dirección de difusión de Wake-on-LAN (opcional)"
+          "wol_broadcast": "Dirección de difusión de Wake-on-LAN (opcional)",
+          "verbose": "Registro detallado"
         },
         "data_description": {
           "wol_mac": "Déjalo vacío para usar las direcciones MAC que Home Assistant ya conoce para este televisor. Separa varias con comas.",
-          "wol_broadcast": "Déjalo vacío para usar 255.255.255.255. Usa la dirección de difusión de tu subred, por ejemplo 192.168.1.255, si el televisor no se enciende."
+          "wol_broadcast": "Déjalo vacío para usar 255.255.255.255. Usa la dirección de difusión de tu subred, por ejemplo 192.168.1.255, si el televisor no se enciende.",
+          "verbose": "Muestra cada conexión, paso de negociación y pulsación de botón en el registro de Home Assistant. Actívalo cuando algo no funcione y desactívalo después."
         }
       }
     },

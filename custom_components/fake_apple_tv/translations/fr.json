@@ -37,11 +37,13 @@
           "wake_method": "Comment allumer le téléviseur",
           "wake_on_any_button": "Allumer le téléviseur quand un bouton est pressé alors qu'il est éteint",
           "wol_mac": "Adresse(s) MAC Wake-on-LAN (facultatif)",
-          "wol_broadcast": "Adresse de diffusion Wake-on-LAN (facultatif)"
+          "wol_broadcast": "Adresse de diffusion Wake-on-LAN (facultatif)",
+          "verbose": "Journalisation détaillée"
         },
         "data_description": {
           "wol_mac": "Laisse vide pour utiliser la ou les adresses MAC que Home Assistant connaît déjà pour ce téléviseur. Sépare-les par des virgules s'il y en a plusieurs.",
-          "wol_broadcast": "Laisse vide pour 255.255.255.255. Utilise l'adresse de diffusion de ton sous-réseau, par exemple 192.168.1.255, si le téléviseur ne s'allume pas."
+          "wol_broadcast": "Laisse vide pour 255.255.255.255. Utilise l'adresse de diffusion de ton sous-réseau, par exemple 192.168.1.255, si le téléviseur ne s'allume pas.",
+          "verbose": "Affiche chaque connexion, étape de négociation et appui sur un bouton dans le journal de Home Assistant. Active cette option en cas de problème, puis désactive-la."
         }
       }
     },

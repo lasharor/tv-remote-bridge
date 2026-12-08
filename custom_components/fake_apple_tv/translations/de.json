@@ -37,11 +37,13 @@
           "wake_method": "Wie der Fernseher eingeschaltet wird",
           "wake_on_any_button": "Fernseher einschalten, wenn bei ausgeschaltetem Gerät eine beliebige Taste gedrückt wird",
           "wol_mac": "Wake-on-LAN-MAC-Adresse(n) (optional)",
-          "wol_broadcast": "Wake-on-LAN-Broadcast-Adresse (optional)"
+          "wol_broadcast": "Wake-on-LAN-Broadcast-Adresse (optional)",
+          "verbose": "Ausführliche Protokollierung"
         },
         "data_description": {
           "wol_mac": "Leer lassen, um die MAC-Adresse(n) zu verwenden, die Home Assistant für diesen Fernseher bereits kennt. Mehrere Adressen mit Kommas trennen.",
-          "wol_broadcast": "Leer lassen für 255.255.255.255. Verwende die Broadcast-Adresse deines Subnetzes, zum Beispiel 192.168.1.255, wenn der Fernseher nicht aufwacht."
+          "wol_broadcast": "Leer lassen für 255.255.255.255. Verwende die Broadcast-Adresse deines Subnetzes, zum Beispiel 192.168.1.255, wenn der Fernseher nicht aufwacht.",
+          "verbose": "Zeigt jede Verbindung, jeden Handshake-Schritt und jeden Tastendruck im Home-Assistant-Protokoll an. Schalte dies ein, wenn etwas nicht funktioniert, und danach wieder aus."
         }
       }
     },
