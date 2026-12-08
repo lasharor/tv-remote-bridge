@@ -18,7 +18,9 @@ type FakeAppleTVConfigEntry = ConfigEntry[RemoteController]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: FakeAppleTVConfigEntry) -> bool:
-    logging.getLogger(__package__).setLevel(logging.INFO)  # show button presses in the log
+    package_logger = logging.getLogger(__package__)
+    if package_logger.getEffectiveLevel() > logging.INFO:  # keep start-up lines visible; never override a debug setting
+        package_logger.setLevel(logging.INFO)
     controller = RemoteController(hass, entry)
     await controller.async_start()
     entry.runtime_data = controller
