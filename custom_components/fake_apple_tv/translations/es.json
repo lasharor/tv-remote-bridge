@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TV Remote Bridge",
+        "description": "Permite que el mando del iPhone y del Apple Watch controle un televisor a través de Home Assistant. Elige el televisor, el nombre que se muestra en tu teléfono y un PIN de emparejamiento. El resto de ajustes están después en Configurar.",
+        "data": {
+          "entity_id": "Televisor (media player)",
+          "name": "Nombre que se muestra en el teléfono o el Watch",
+          "pin": "PIN de emparejamiento (4 dígitos)"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar el televisor",
+        "description": "Elige el televisor (media player) que debe controlar este puente. Se mantiene el emparejamiento con tu teléfono y tu Watch.",
+        "data": {
+          "entity_id": "Televisor (media player)"
+        }
+      }
+    },
+    "error": {
+      "invalid_pin": "El PIN debe tener exactamente 4 dígitos."
+    },
+    "abort": {
+      "already_configured": "Este televisor ya está configurado.",
+      "reconfigure_successful": "Se ha cambiado el televisor."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ajustes del televisor",
+        "description": "{inputs_note}PIN de emparejamiento para el iPhone o el Watch: **{pin}**\\n\\nEl botón TV recorre las entradas que marques (mantén pulsado el botón Home/TV durante aproximadamente medio segundo). Déjalo vacío para recorrerlas todas.",
+        "data": {
+          "inputs": "Entradas para el botón TV",
+          "power_button": "Acción del botón de encendido",
+          "wake_method": "Cómo encender el televisor",
+          "wake_on_any_button": "Encender el televisor al pulsar cualquier botón mientras está apagado",
+          "wol_mac": "Dirección(es) MAC de Wake-on-LAN (opcional)",
+          "wol_broadcast": "Dirección de difusión de Wake-on-LAN (opcional)",
+          "verbose": "Registro detallado"
+        },
+        "data_description": {
+          "wol_mac": "Déjalo vacío para usar las direcciones MAC que Home Assistant ya conoce para este televisor. Separa varias con comas.",
+          "wol_broadcast": "Déjalo vacío para usar 255.255.255.255. Usa la dirección de difusión de tu subred, por ejemplo 192.168.1.255, si el televisor no se enciende.",
+          "verbose": "Muestra cada conexión, paso de negociación y pulsación de botón en el registro de Home Assistant. Actívalo cuando algo no funcione y desactívalo después."
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "Usa el formato AA:BB:CC:DD:EE:FF.",
+      "invalid_broadcast": "Introduce una dirección IPv4 como 192.168.1.255."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pairing_pin": {
+        "name": "PIN de emparejamiento"
+      }
+    }
+  }
+}

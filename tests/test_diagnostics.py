@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import importlib
-import importlib.util
 import json
 import sys
 import types
@@ -18,54 +17,13 @@ REDACTED = "**REDACTED**"
 PKG_DIR = Path(__file__).parent.parent / "custom_components" / "fake_apple_tv"
 
 
-def _module(name: str, **attrs) -> types.ModuleType:
-    mod = types.ModuleType(name)
-    mod.__dict__.update(attrs)
-    sys.modules[name] = mod
-    return mod
-
-
-class HomeAssistantError(Exception):
-    pass
-
-
-def _install_stubs() -> None:
-    """Small stand-ins for the Home Assistant modules the integration imports, when it is not installed."""
-    if importlib.util.find_spec("homeassistant") is not None:
-        return
-
-    def async_redact_data(data, to_redact):  # same behaviour as Home Assistant's helper
-        if isinstance(data, dict):
-            return {k: REDACTED if k in to_redact else async_redact_data(v, to_redact) for k, v in data.items()}
-        if isinstance(data, (list, tuple)):
-            return [async_redact_data(v, to_redact) for v in data]
-        return data
-
-    _module("homeassistant")
-    _module("homeassistant.components", network=None, zeroconf=None)
-    _module("homeassistant.components.network")
-    _module("homeassistant.components.zeroconf")
-    _module("homeassistant.components.diagnostics", async_redact_data=async_redact_data)
-    _module("homeassistant.config_entries", ConfigEntry=object)
-    _module("homeassistant.core", HomeAssistant=object)
-    _module("homeassistant.loader", async_get_integration=None)
-    _module("homeassistant.exceptions", HomeAssistantError=HomeAssistantError, ConfigEntryNotReady=Exception)
-    dr = _module("homeassistant.helpers.device_registry", CONNECTION_NETWORK_MAC="mac")
-    er = _module("homeassistant.helpers.entity_registry")
-    _module("homeassistant.helpers", device_registry=dr, entity_registry=er)
-    if importlib.util.find_spec("zeroconf") is None:
-        _module("zeroconf")
-        _module("zeroconf.asyncio", AsyncServiceInfo=object)
-
-
-_install_stubs()
 # Load the integration as a package without running its __init__.
 pkg = types.ModuleType("fat_diag_under_test")
 pkg.__path__ = [str(PKG_DIR)]
 sys.modules["fat_diag_under_test"] = pkg
 diag = importlib.import_module("fat_diag_under_test.diagnostics")
 const = importlib.import_module("fat_diag_under_test.const")
-ENTITY = "media_player.lg_tv"
+ENTITY = "media_player.alex_bedroom_tv"
 
 PIN = "123-45-678"
 TV_NAME = "Living room secret TV"
@@ -113,7 +71,7 @@ def setup(monkeypatch):
     entry = SimpleNamespace(
         entry_id=ENTRY_ID, title=TV_NAME, unique_id=ENTRY_ID, runtime_data=controller,
         data={const.CONF_ENTITY: ENTITY, const.CONF_NAME: TV_NAME, const.CONF_PIN: PIN},
-        options={const.CONF_WOL_MAC: MAC, const.CONF_WOL_BROADCAST: BROADCAST,
+        options={const.CONF_INPUTS: ["Alex laptop"], const.CONF_WOL_MAC: MAC, const.CONF_WOL_BROADCAST: BROADCAST,
                  const.CONF_POWER_BUTTON: const.POWER_TOGGLE, const.CONF_WAKE_METHOD: const.WAKE_WOL},
     )
     return hass, entry
@@ -126,7 +84,7 @@ def collect(setup):
 
 def test_nothing_private_is_in_the_file(setup):
     text = json.dumps(collect(setup))
-    for secret in (PIN, TV_NAME, MAC, BROADCAST, PHONE_IP, ENTRY_ID, "secret input name"):
+    for secret in (PIN, TV_NAME, MAC, BROADCAST, PHONE_IP, ENTRY_ID, "secret input name", ENTITY, "Alex laptop"):
         assert secret not in text, f"{secret!r} leaked into the diagnostics"
 
 
@@ -134,6 +92,8 @@ def test_the_private_fields_are_replaced_not_dropped(setup):
     out = collect(setup)
     assert out["entry"]["data"][const.CONF_PIN] == REDACTED
     assert out["entry"]["data"][const.CONF_NAME] == REDACTED
+    assert out["entry"]["data"][const.CONF_ENTITY] == REDACTED
+    assert out["entry"]["options"][const.CONF_INPUTS] == REDACTED
     assert out["entry"]["options"][const.CONF_WOL_MAC] == REDACTED
     assert out["entry"]["options"][const.CONF_WOL_BROADCAST] == REDACTED
 
@@ -141,7 +101,6 @@ def test_the_private_fields_are_replaced_not_dropped(setup):
 def test_the_useful_facts_are_kept(setup):
     out = collect(setup)
     assert out["integration_version"] == "0.3.0"
-    assert out["entry"]["data"][const.CONF_ENTITY] == ENTITY
     assert out["entry"]["options"][const.CONF_POWER_BUTTON] == const.POWER_TOGGLE
     assert out["entry"]["options"][const.CONF_WAKE_METHOD] == const.WAKE_WOL
     assert out["media_player"]["platform"] == "webostv"

@@ -59,7 +59,13 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
         self.seen: list[str] = []
         self.session_started = False
         self.model: str | None = None  # the phone's device model, from its system info
+        self.level_fn: Callable[[], int] = lambda: logging.DEBUG  # the controller swaps in the per-TV switch
         self._kick = None
+
+    def _log(self, msg: str, *args) -> None:
+        """Connection and handshake lines: DEBUG normally, INFO when the TV's verbose switch is on."""
+        level_fn = getattr(self, "level_fn", None)  # absent when a test builds the object without __init__
+        _LOGGER.log(level_fn() if level_fn else logging.DEBUG, msg, *args)
 
     # --- transport ---------------------------------------------------------
     def connection_made(self, transport) -> None:
@@ -67,7 +73,7 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
         peer = transport.get_extra_info("peername")
         self.peer = peer[0] if peer else "?"
         self.seen: list[str] = []
-        _LOGGER.info("[%s] connected", self.peer)
+        self._log("[%s] connected", self.peer)
 
     KICK_AFTER_VERIFY = 3.0  # a real remote sends _sessionStart within milliseconds
     KICK_AFTER_PROBE = 1.0  # background probes (xid has the high bit) never start a session
@@ -79,20 +85,20 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
 
     def _kick_if_idle(self) -> None:
         if not self.session_started and self.transport is not None:
-            _LOGGER.info("[%s] closing idle connection (no session started)", self.peer)
+            self._log("[%s] closing idle connection (no session started)", self.peer)
             self.transport.close()
 
     def connection_lost(self, exc) -> None:
         if self._kick is not None:
             self._kick.cancel()
-        _LOGGER.info("[%s] disconnected (%s); handshake: %s", getattr(self, "peer", "?"),
+        self._log("[%s] disconnected (%s); handshake: %s", getattr(self, "peer", "?"),
                      exc or "closed", " > ".join(s.split(" ")[0] for s in self.seen[-14:]))
 
     def _note(self, label: str) -> None:
         """Remember the last few handshake steps; log the first ones so a failing client is visible."""
         self.seen.append(label)
         if len(self.seen) <= 24:
-            _LOGGER.info("[%s] %s", self.peer, label)
+            self._log("[%s] %s", self.peer, label)
 
     def enable_encryption(self, output_key, input_key) -> None:
         self._note("encryption on")
@@ -220,7 +226,7 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
         elif ident in ("_systemInfo", "SystemInfo"):
             peer = (content.get("_siriInfo") or {}).get("peerData", {})
             self.model = str(content.get("model") or peer.get("productType") or "") or None
-            _LOGGER.info("remote connected: %s (%s) from %s", content.get("name") or "?",
+            self._log("remote connected: %s (%s) from %s", content.get("name") or "?",
                          content.get("model") or peer.get("productType") or "?",
                          self.transport.get_extra_info("peername") if self.transport else "?")
             self._note(f"systemInfo content keys={sorted(k for k in content if isinstance(k, str))}"
@@ -284,7 +290,7 @@ class CompanionProtocol(CompanionServerAuth, asyncio.Protocol):
         try:
             cmd = HidCommand(code)
         except ValueError:
-            _LOGGER.info("unknown HID code %r (state %r)", code, content.get("_hBtS"))
+            self._log("unknown HID code %r (state %r)", code, content.get("_hBtS"))
             return
         state = content.get("_hBtS")
         now = time.monotonic()

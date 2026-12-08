@@ -37,11 +37,13 @@
           "wake_method": "How to wake the TV",
           "wake_on_any_button": "Wake the TV when any button is pressed while it is off",
           "wol_mac": "Wake-on-LAN MAC address(es) (optional)",
-          "wol_broadcast": "Wake-on-LAN broadcast address (optional)"
+          "wol_broadcast": "Wake-on-LAN broadcast address (optional)",
+          "verbose": "Verbose logging"
         },
         "data_description": {
           "wol_mac": "Leave empty to use the MAC address(es) Home Assistant already knows for this TV. Separate several with commas.",
-          "wol_broadcast": "Leave empty for 255.255.255.255. Use your subnet's broadcast address, for example 192.168.1.255, if the TV does not wake."
+          "wol_broadcast": "Leave empty for 255.255.255.255. Use your subnet's broadcast address, for example 192.168.1.255, if the TV does not wake.",
+          "verbose": "Show every connection, handshake step and button press in the Home Assistant log. Turn it on when something does not work, and off again afterwards."
         }
       }
     },

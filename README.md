@@ -120,7 +120,9 @@ The integration chooses the navigation method from the media player's integratio
 
 **The TV does not wake.** Enable wake-on-LAN on the TV, then try the broadcast address of your subnet and, if needed, enter the MAC address by hand in **Configure**.
 
-**Download diagnostics.** On the device page choose **Download diagnostics** and attach the file to an issue. It lists the integration version, your settings, the control method, the media player's platform, state and attribute *names*, the phones' device models, how many sessions are open and the last handshake steps. The pairing PIN, device names, IP and MAC addresses and identifiers are removed.
+**Verbose logging.** By default the integration logs only start-up and problems. In **Configure**, turn on **Verbose logging** to see every connection, handshake step and button press in the Home Assistant log (at INFO level, no `logger:` change needed); turn it off again afterwards.
+
+**Download diagnostics.** On the device page choose **Download diagnostics** and attach the file to an issue. It lists the integration version, your settings, the control method, the media player's platform, state and attribute *names*, the phones' device models, how many sessions are open and the last handshake steps. The pairing PIN, device, entity and input names, IP and MAC addresses and identifiers are removed.
 
 **More detail.** Add this to `configuration.yaml` and restart to see every protocol message:
 

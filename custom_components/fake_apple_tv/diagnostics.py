@@ -10,11 +10,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
 from .backend import describe, platform_of
-from .const import CONF_ENTITY, CONF_NAME, CONF_PIN, CONF_WOL_BROADCAST, CONF_WOL_MAC, DOMAIN
+from .const import CONF_ENTITY, CONF_INPUTS, CONF_NAME, CONF_PIN, CONF_WOL_BROADCAST, CONF_WOL_MAC, DOMAIN
 
-# Never leave the machine: the pairing PIN, the TV's and phone's names, network addresses and ids.
+# Never leave the machine: the pairing PIN, the TV's, phone's, entity and input names,
+# network addresses and ids.
 TO_REDACT = {
-    CONF_PIN, CONF_NAME, CONF_WOL_MAC, CONF_WOL_BROADCAST,
+    CONF_PIN, CONF_NAME, CONF_ENTITY, CONF_INPUTS, CONF_WOL_MAC, CONF_WOL_BROADCAST,
     "title", "unique_id", "entry_id", "peer", "mac", "ip", "ip_address", "host", "device_id", "uid",
 }
 
