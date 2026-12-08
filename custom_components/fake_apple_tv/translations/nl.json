@@ -37,11 +37,13 @@
           "wake_method": "Hoe de tv wordt aangezet",
           "wake_on_any_button": "Zet de tv aan als er op een knop wordt gedrukt terwijl hij uit staat",
           "wol_mac": "Wake-on-LAN MAC-adres(sen) (optioneel)",
-          "wol_broadcast": "Wake-on-LAN broadcastadres (optioneel)"
+          "wol_broadcast": "Wake-on-LAN broadcastadres (optioneel)",
+          "verbose": "Uitgebreide logging"
         },
         "data_description": {
           "wol_mac": "Laat leeg om de MAC-adres(sen) te gebruiken die Home Assistant al kent voor deze tv. Scheid meerdere adressen met komma's.",
-          "wol_broadcast": "Laat leeg voor 255.255.255.255. Gebruik het broadcastadres van je subnet, bijvoorbeeld 192.168.1.255, als de tv niet aangaat."
+          "wol_broadcast": "Laat leeg voor 255.255.255.255. Gebruik het broadcastadres van je subnet, bijvoorbeeld 192.168.1.255, als de tv niet aangaat.",
+          "verbose": "Toont elke verbinding, handshakestap en knopdruk in het Home Assistant-logboek. Zet dit aan als iets niet werkt en daarna weer uit."
         }
       }
     },
